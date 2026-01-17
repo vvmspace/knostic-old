@@ -1,0 +1,14 @@
+services:
+  server:
+    build: ./server
+    ports:
+      - "3000:3000"
+    container_name: tiny-inventory-server
+
+  web:
+    build: ./web
+    ports:
+      - "8080:80"
+    depends_on:
+      - server
+    container_name: tiny-inventory-web
